@@ -1,0 +1,335 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ==========================================================================
+   SkillBridge AI — Centralized Design System Tokens
+   ========================================================================== */
+
+:root {
+  /* --- Brand Primary Colours --- */
+  --sb-navy-primary: #172554;
+  --sb-navy-secondary: #1e3a5f;
+  --sb-blue-primary: #2563eb;
+  --sb-blue-secondary: #3b82f6;
+
+  /* --- Brand Accent Colours --- */
+  --sb-blue-light: #dbeafe;
+  --sb-blue-soft: #eff6ff;
+  --sb-teal: #0f766e;
+  --sb-teal-soft: #f0fdfa;
+  --sb-teal-border: #99f6e4;
+
+  /* --- Neutral Surface & Text Colours --- */
+  --sb-bg-main: #f8fafc;
+  --sb-bg-card: #ffffff;
+  --sb-text-primary: #0f172a;
+  --sb-text-secondary: #475569;
+  --sb-text-muted: #94a3b8;
+  --sb-border: #e2e8f0;
+  --sb-border-strong: #cbd5e1;
+
+  /* --- Status Colours --- */
+  --sb-success: #16a34a;
+  --sb-success-soft: #f0fdf4;
+  --sb-success-border: #bbf7d0;
+  --sb-warning: #d97706;
+  --sb-warning-soft: #fffbeb;
+  --sb-warning-border: #fde68a;
+  --sb-error: #dc2626;
+  --sb-error-soft: #fef2f2;
+  --sb-error-border: #fecaca;
+  --sb-info: #2563eb;
+  --sb-info-soft: #eff6ff;
+  --sb-info-border: #dbeafe;
+
+  /* --- Semantic shadcn/ui Tokens mapped to SkillBridge AI --- */
+  --background: var(--sb-bg-main);
+  --foreground: var(--sb-text-primary);
+
+  --card: var(--sb-bg-card);
+  --card-foreground: var(--sb-text-primary);
+
+  --popover: var(--sb-bg-card);
+  --popover-foreground: var(--sb-text-primary);
+
+  --primary: var(--sb-blue-primary);
+  --primary-foreground: #ffffff;
+
+  --secondary: var(--sb-blue-soft);
+  --secondary-foreground: var(--sb-navy-primary);
+
+  --muted: #f1f5f9;
+  --muted-foreground: var(--sb-text-secondary);
+
+  --accent: var(--sb-blue-soft);
+  --accent-foreground: var(--sb-navy-primary);
+
+  --destructive: var(--sb-error);
+  --destructive-foreground: #ffffff;
+
+  --border: var(--sb-border);
+  --input: var(--sb-border);
+  --ring: var(--sb-blue-primary);
+
+  /* --- Sidebar Shell Tokens --- */
+  --sidebar: var(--sb-navy-primary);
+  --sidebar-foreground: #f8fafc;
+  --sidebar-muted: #94a3b8;
+  --sidebar-accent: var(--sb-navy-secondary);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-primary: var(--sb-blue-secondary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-width: 16rem; /* 256px */
+  --sidebar-width-collapsed: 4.5rem; /* 72px */
+  --topbar-height: 4rem; /* 64px */
+
+  /* --- Focus Ring Token --- */
+  --ring-offset: 2px;
+
+  /* --- Spacing Scale (supplemental semantic tokens) --- */
+  --space-page-x: 1rem;
+  --space-page-y: 1.5rem;
+  --space-section: 1.5rem;
+  --space-card: 1.5rem;
+
+  /* --- Border Radius Tokens --- */
+  --radius: 0.5rem; /* 8px default */
+  --radius-sm: 0.375rem; /* 6px */
+  --radius-md: 0.5rem; /* 8px */
+  --radius-lg: 0.75rem; /* 12px */
+  --radius-xl: 1rem; /* 16px */
+  --radius-full: 9999px;
+
+  /* --- Elevation / Shadow Tokens --- */
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-sm: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.04);
+  --shadow-md: 0 4px 6px -1px rgb(15 23 42 / 0.06), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  --shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.07), 0 4px 6px -4px rgb(15 23 42 / 0.04);
+
+  /* --- Motion / Transition Tokens --- */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* --- Z-Index Scale --- */
+  --z-sidebar: 30;
+  --z-topbar: 20;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-tooltip: 60;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --space-page-x: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --space-page-x: 2rem;
+    --space-page-y: 2rem;
+  }
+}
+
+/* ==========================================================================
+   Tailwind v4 Theme Mapping
+   ========================================================================== */
+
+@theme inline {
+  /* Fonts */
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Brand Palette Utilities */
+  --color-navy-primary: var(--sb-navy-primary);
+  --color-navy-secondary: var(--sb-navy-secondary);
+  --color-blue-primary: var(--sb-blue-primary);
+  --color-blue-secondary: var(--sb-blue-secondary);
+  --color-blue-light: var(--sb-blue-light);
+  --color-blue-soft: var(--sb-blue-soft);
+  --color-teal-accent: var(--sb-teal);
+  --color-teal-soft: var(--sb-teal-soft);
+  --color-teal-border: var(--sb-teal-border);
+
+  /* Neutral Utilities */
+  --color-surface-main: var(--sb-bg-main);
+  --color-surface-card: var(--sb-bg-card);
+  --color-text-primary: var(--sb-text-primary);
+  --color-text-secondary: var(--sb-text-secondary);
+  --color-text-muted: var(--sb-text-muted);
+  --color-border-default: var(--sb-border);
+  --color-border-strong: var(--sb-border-strong);
+
+  /* Status Utilities */
+  --color-status-success: var(--sb-success);
+  --color-status-success-soft: var(--sb-success-soft);
+  --color-status-success-border: var(--sb-success-border);
+  --color-status-warning: var(--sb-warning);
+  --color-status-warning-soft: var(--sb-warning-soft);
+  --color-status-warning-border: var(--sb-warning-border);
+  --color-status-error: var(--sb-error);
+  --color-status-error-soft: var(--sb-error-soft);
+  --color-status-error-border: var(--sb-error-border);
+  --color-status-info: var(--sb-info);
+  --color-status-info-soft: var(--sb-info-soft);
+  --color-status-info-border: var(--sb-info-border);
+
+  /* Semantic shadcn/ui Utilities */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Sidebar Utilities */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+
+  /* Radius */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  /* Shadows */
+  --shadow-card: var(--shadow-xs);
+  --shadow-card-hover: var(--shadow-sm);
+  --shadow-popover: var(--shadow-md);
+  --shadow-dialog: var(--shadow-lg);
+
+  /* Breakpoints (explicitly aligned with SkillBridge responsive spec) */
+  --breakpoint-sm: 40rem;   /* 640px  — large mobile */
+  --breakpoint-md: 48rem;   /* 768px  — tablet */
+  --breakpoint-lg: 64rem;   /* 1024px — laptop */
+  --breakpoint-xl: 80rem;   /* 1280px — desktop */
+  --breakpoint-2xl: 96rem;  /* 1536px — wide desktop */
+}
+
+/* ==========================================================================
+   Base Document Styles & Accessibility
+   ========================================================================== */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-size: 0.9375rem; /* 15px base body */
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--sb-text-primary);
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sb-blue-primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--sb-blue-light);
+    color: var(--sb-navy-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Typography Utility Classes (Consistent Product Hierarchy)
+   Page title: 28–32px | Section heading: 20–24px | Card heading: 16–18px
+   Body: 14–16px | Supporting: 13–14px | Labels: 12–13px
+   ========================================================================== */
+
+@layer components {
+  .type-page-title {
+    @apply text-[1.75rem] font-semibold leading-[1.2] tracking-tight text-text-primary sm:text-[2rem];
+  }
+
+  .type-section-title {
+    @apply text-[1.25rem] font-semibold leading-[1.3] tracking-tight text-text-primary sm:text-[1.5rem];
+  }
+
+  .type-card-title {
+    @apply text-base font-semibold leading-[1.375] text-text-primary sm:text-[1.125rem];
+  }
+
+  .type-body {
+    @apply text-[0.9375rem] font-normal leading-[1.6] text-text-secondary sm:text-base;
+  }
+
+  .type-body-sm {
+    @apply text-[0.8125rem] font-normal leading-normal text-text-secondary sm:text-sm;
+  }
+
+  .type-label {
+    @apply text-[0.8125rem] font-medium leading-snug text-text-primary;
+  }
+
+  .type-caption {
+    @apply text-xs font-normal leading-normal text-text-muted;
+  }
+
+  .type-overline {
+    @apply text-[0.6875rem] font-semibold uppercase tracking-wider text-text-muted;
+  }
+
+  .surface-card {
+    @apply rounded-lg border border-border bg-card shadow-[var(--shadow-xs)];
+  }
+
+  .surface-card-interactive {
+    @apply rounded-lg border border-border bg-card shadow-[var(--shadow-xs)] transition-[border-color,box-shadow] duration-150 hover:border-blue-light hover:shadow-[var(--shadow-sm)];
+  }
+}
