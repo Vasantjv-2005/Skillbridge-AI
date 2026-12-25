@@ -1,7 +1,7 @@
 """
 SkillBridge AI - API v1 Router Aggregator
 
-Registers all implemented Phase 1 API v1 endpoint routers.
+Registers all implemented Phase 1 and Phase 2 API v1 endpoint routers.
 """
 
 from __future__ import annotations
@@ -13,9 +13,13 @@ from app.api.v1.endpoints import (
     career_graph,
     careers,
     health,
+    learning,
     profiles,
+    recommendations,
     resumes,
+    skill_gaps,
     skills,
+    transitions,
     users,
 )
 
@@ -29,3 +33,7 @@ api_v1_router.include_router(resumes.router)
 api_v1_router.include_router(skills.router)
 api_v1_router.include_router(careers.router)
 api_v1_router.include_router(career_graph.router)
+api_v1_router.include_router(skill_gaps.router)
+api_v1_router.include_router(recommendations.router)
+api_v1_router.include_router(transitions.router)
+api_v1_router.include_router(learning.router)

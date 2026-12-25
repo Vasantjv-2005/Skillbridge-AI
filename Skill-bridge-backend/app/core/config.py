@@ -159,6 +159,15 @@ class Settings(BaseSettings):
         ge=1,
         le=180,
     )
+    ESCO_API_BASE_URL: str = "https://ec.europa.eu/esco/api"
+    ESCO_DEFAULT_VERSION: str = "v1.2.1"
+    ONET_API_BASE_URL: str = "https://api-v2.onetcenter.org"
+    ONET_API_KEY: SecretStr | None = None
+    EXTERNAL_API_TIMEOUT_SECONDS: int = Field(
+        default=20,
+        ge=2,
+        le=120,
+    )
 
     # ------------------------------------------------------------------
     # Application validation

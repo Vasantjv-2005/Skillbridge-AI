@@ -240,7 +240,11 @@ class AuditAction(StrEnum):
     CAREER_RECOMMENDED = "career_recommended"
     SKILL_GAP_ANALYZED = "skill_gap_analyzed"
     CAREER_TRANSITION_CREATED = "career_transition_created"
+    CAREER_TRANSITION_UPDATED = "career_transition_updated"
+    LEARNING_RESOURCE_CREATED = "learning_resource_created"
+    LEARNING_ROADMAP_CREATED = "learning_roadmap_created"
     LEARNING_PROGRESS_UPDATED = "learning_progress_updated"
+    DATA_IMPORTED = "data_imported"
     ADMIN_ACTION = "admin_action"
 
 

@@ -1,7 +1,7 @@
 """
 SkillBridge AI - Career Recommendation Schemas
 
-Reusable schemas for career recommendations (Phase 2 scoring engine boundary).
+Reusable schemas for weighted, explainable career recommendations.
 """
 
 from __future__ import annotations
@@ -33,8 +33,15 @@ class RecommendationResponse(ResponseModel):
     user_id: ObjectIdStr
     career_id: ObjectIdStr
     career_title: str | None = None
+    industry: str | None = None
+    seniority_level: str | None = None
     match_score: Percentage
+    weighted_coverage_score: Percentage | None = None
+    mandatory_coverage_score: Percentage | None = None
     explanation: str | None = None
     matched_skill_ids: list[ObjectIdStr] = Field(default_factory=list)
+    transferable_skill_ids: list[ObjectIdStr] = Field(default_factory=list)
     missing_skill_ids: list[ObjectIdStr] = Field(default_factory=list)
+    insufficient_proficiency_skill_ids: list[ObjectIdStr] = Field(default_factory=list)
+    methodology: str | None = None
     created_at: datetime | None = None

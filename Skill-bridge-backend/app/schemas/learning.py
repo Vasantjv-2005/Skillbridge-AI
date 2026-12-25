@@ -1,7 +1,7 @@
 """
 SkillBridge AI - Learning Resource & Roadmap Schemas
 
-Schemas for learning resources and personalized learning roadmaps.
+Schemas for validated learning resources and personalized learning roadmaps.
 """
 
 from __future__ import annotations
@@ -33,6 +33,7 @@ class LearningResourceCreateRequest(StrictRequestModel):
     resource_type: LearningResourceType = LearningResourceType.COURSE
     skill_ids: list[ObjectIdStr] = Field(default_factory=list, max_length=50)
     difficulty: SkillProficiency = SkillProficiency.BEGINNER
+    is_verified: bool = False
 
 
 class LearningResourceResponse(ResponseModel, TimestampMixin):
@@ -46,6 +47,7 @@ class LearningResourceResponse(ResponseModel, TimestampMixin):
     resource_type: LearningResourceType
     skill_ids: list[ObjectIdStr] = Field(default_factory=list)
     difficulty: SkillProficiency | None = None
+    is_verified: bool = False
 
 
 class RoadmapStepSchema(StrictRequestModel):
@@ -55,18 +57,32 @@ class RoadmapStepSchema(StrictRequestModel):
     title: str = Field(min_length=1, max_length=200)
     description: str | None = Field(default=None, max_length=2000)
     skill_id: ObjectIdStr | None = None
+    skill_name: str | None = None
+    priority: str | None = None
+    target_proficiency: SkillProficiency | None = None
     resource_ids: list[ObjectIdStr] = Field(default_factory=list, max_length=20)
     estimated_hours: float | None = Field(default=None, ge=0.0, le=5000.0)
     status: LearningProgressStatus = LearningProgressStatus.NOT_STARTED
 
 
 class LearningRoadmapCreateRequest(StrictRequestModel):
-    """Payload to create a learning roadmap."""
+    """Payload to generate a personalized learning roadmap for a target career."""
 
     target_career_id: ObjectIdStr
-    title: str = Field(min_length=2, max_length=300)
+    title: str | None = Field(default=None, min_length=2, max_length=300)
     description: str | None = Field(default=None, max_length=5000)
-    steps: list[RoadmapStepSchema] = Field(default_factory=list, max_length=100)
+
+
+class RoadmapProgressUpdateRequest(StrictRequestModel):
+    """Payload to update overall roadmap status."""
+
+    status: LearningProgressStatus
+
+
+class RoadmapStepUpdateRequest(StrictRequestModel):
+    """Payload to update completion status for a single roadmap step."""
+
+    status: LearningProgressStatus
 
 
 class LearningRoadmapResponse(ResponseModel, TimestampMixin):

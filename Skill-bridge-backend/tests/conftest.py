@@ -91,6 +91,12 @@ def _match_condition(doc: dict[str, Any], query: dict[str, Any]) -> bool:
                 elif op == "$ne":
                     if actual == operand:
                         return False
+                elif op == "$gte":
+                    if actual is None or actual < operand:
+                        return False
+                elif op == "$lte":
+                    if actual is None or actual > operand:
+                        return False
                 elif op == "$regex":
                     flags = re.IGNORECASE if "i" in expected.get("$options", "") else 0
                     pattern = re.compile(operand, flags)
@@ -363,24 +369,37 @@ def fake_db(monkeypatch: pytest.MonkeyPatch) -> InMemoryDatabase:
     import app.api.v1.endpoints.career_graph as ep_graph
     import app.api.v1.endpoints.careers as ep_careers
     import app.api.v1.endpoints.health as ep_health
+    import app.api.v1.endpoints.learning as ep_learning
     import app.api.v1.endpoints.profiles as ep_profiles
+    import app.api.v1.endpoints.recommendations as ep_recommendations
     import app.api.v1.endpoints.resumes as ep_resumes
+    import app.api.v1.endpoints.skill_gaps as ep_skill_gaps
     import app.api.v1.endpoints.skills as ep_skills
+    import app.api.v1.endpoints.transitions as ep_transitions
     import app.api.v1.endpoints.users as ep_users
     import app.dependencies.authentication as dep_auth
+    import app.integrations.external_data.data_source_manager as dsm_mod
     import app.repositories.audit_repository as r_audit
     import app.repositories.base as r_base
     import app.repositories.career_repository as r_career
+    import app.repositories.learning_repository as r_learning
     import app.repositories.resume_repository as r_resume
     import app.repositories.skill_repository as r_skill
+    import scripts.seed_careers as s_careers
+    import scripts.seed_skill_relationships as s_rels
+    import scripts.seed_skills as s_skills
 
     for mod in (
         ep_auth,
         ep_graph,
         ep_careers,
+        ep_learning,
         ep_profiles,
+        ep_recommendations,
         ep_resumes,
+        ep_skill_gaps,
         ep_skills,
+        ep_transitions,
         ep_users,
         dep_auth,
     ):
@@ -392,7 +411,18 @@ def fake_db(monkeypatch: pytest.MonkeyPatch) -> InMemoryDatabase:
         lambda: {"status": "connected", "database": db.name, "healthy": True},
     )
 
-    for repo_mod in (r_audit, r_base, r_career, r_resume, r_skill):
+    for repo_mod in (
+        r_audit,
+        r_base,
+        r_career,
+        r_learning,
+        r_resume,
+        r_skill,
+        dsm_mod,
+        s_skills,
+        s_careers,
+        s_rels,
+    ):
         monkeypatch.setattr(
             repo_mod,
             "get_collection",
