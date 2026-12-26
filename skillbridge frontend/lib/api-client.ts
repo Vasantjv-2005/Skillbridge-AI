@@ -1,10 +1,87 @@
 import { apiConfig } from "@/config/api";
-import type { ApiErrorPayload, ApiRequestOptions } from "@/types/api";
+import type { ApiRequestOptions } from "@/types/api";
 import { ApiError, normalizeApiError } from "./api-error";
 
 type AccessTokenProvider = () => string | null;
+type UnauthorizedHandler = () => Promise<boolean>;
 
 let tokenProvider: AccessTokenProvider | null = null;
+let unauthorizedHandler: UnauthorizedHandler | null = null;
+
+function isDemoBearerHeader(value: string | null): boolean {
+  return value !== null && /^Bearer\s+demo-token/i.test(value.trim());
+}
+
+function isDemoToken(token: string | null | undefined): boolean {
+  return typeof token === "string" && token.trim().startsWith("demo-token");
+}
+
+function sendWithUploadProgress(
+  method: string,
+  url: string,
+  body: FormData,
+  headers: Headers,
+  signal: AbortSignal,
+  onUploadProgress: (percentage: number) => void
+): Promise<Response> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open(method, url);
+    xhr.withCredentials = apiConfig.withCredentials;
+    headers.forEach((value, key) => xhr.setRequestHeader(key, value));
+
+    const cleanup = () => signal.removeEventListener("abort", abortRequest);
+    const abortRequest = () => xhr.abort();
+
+    signal.addEventListener("abort", abortRequest, { once: true });
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && event.total > 0) {
+        onUploadProgress(Math.round((event.loaded / event.total) * 100));
+      }
+    };
+    xhr.onload = () => {
+      cleanup();
+      if (xhr.status === 0) {
+        reject(new TypeError("The upload request could not reach the server."));
+        return;
+      }
+
+      const responseHeaders = new Headers();
+      for (const line of xhr.getAllResponseHeaders().trim().split(/[\r\n]+/)) {
+        const separator = line.indexOf(":");
+        if (separator > 0) {
+          responseHeaders.append(
+            line.slice(0, separator).trim(),
+            line.slice(separator + 1).trim()
+          );
+        }
+      }
+      const emptyBodyStatus = [204, 205, 304].includes(xhr.status);
+      resolve(
+        new Response(emptyBodyStatus ? null : xhr.responseText, {
+          status: xhr.status,
+          statusText: xhr.statusText,
+          headers: responseHeaders,
+        })
+      );
+    };
+    xhr.onerror = () => {
+      cleanup();
+      reject(new TypeError("The upload request could not reach the server."));
+    };
+    xhr.onabort = () => {
+      cleanup();
+      reject(new DOMException("The upload request was aborted.", "AbortError"));
+    };
+
+    try {
+      xhr.send(body);
+    } catch (error) {
+      cleanup();
+      reject(error);
+    }
+  });
+}
 
 /**
  * Registers a token getter once authentication is wired up in a later phase.
@@ -12,6 +89,10 @@ let tokenProvider: AccessTokenProvider | null = null;
  */
 export function setAccessTokenProvider(provider: AccessTokenProvider | null) {
   tokenProvider = provider;
+}
+
+export function setUnauthorizedHandler(handler: UnauthorizedHandler | null) {
+  unauthorizedHandler = handler;
 }
 
 function buildUrl(
@@ -41,6 +122,7 @@ async function request<T>(
     params,
     body,
     headers,
+    onUploadProgress,
     timeoutMs = apiConfig.timeoutMs,
     requiresAuth = true,
     signal,
@@ -68,40 +150,98 @@ async function request<T>(
     });
   }
 
+  if (isDemoBearerHeader(resolvedHeaders.get("Authorization"))) {
+    resolvedHeaders.delete("Authorization");
+  }
+
   if (requiresAuth && tokenProvider) {
     const token = tokenProvider();
-    if (token) {
+    if (token && !isDemoToken(token)) {
       resolvedHeaders.set("Authorization", `Bearer ${token}`);
     }
   }
 
   try {
-    const response = await fetch(buildUrl(path, params), {
+    const url = buildUrl(path, params);
+    const requestBody = isFormData
+      ? (body as FormData)
+      : body !== undefined
+        ? JSON.stringify(body)
+        : undefined;
+    const requestOptions: RequestInit = {
       method,
-      headers: resolvedHeaders,
-      body: isFormData
-        ? (body as FormData)
-        : body !== undefined
-          ? JSON.stringify(body)
-          : undefined,
+      body: requestBody,
       credentials: apiConfig.withCredentials ? "include" : "same-origin",
       signal: controller.signal,
       ...rest,
-    });
+    };
+    let requestHeaders = resolvedHeaders;
+    const sendRequest = (headersToSend: Headers) => {
+      if (
+        isFormData &&
+        body instanceof FormData &&
+        onUploadProgress &&
+        typeof XMLHttpRequest !== "undefined"
+      ) {
+        return sendWithUploadProgress(
+          method,
+          url,
+          body,
+          headersToSend,
+          controller.signal,
+          onUploadProgress
+        );
+      }
 
-    const contentType = response.headers.get("content-type") ?? "";
-    const isJson = contentType.includes("application/json");
-    const payload = isJson ? await response.json().catch(() => undefined) : undefined;
+      return fetch(url, {
+        ...requestOptions,
+        headers: headersToSend,
+      });
+    };
+    let response = await sendRequest(requestHeaders);
+
+    if (response.status === 401 && requiresAuth && unauthorizedHandler) {
+      const refreshed = await unauthorizedHandler();
+      if (refreshed) {
+        requestHeaders = new Headers(resolvedHeaders);
+        const refreshedToken = tokenProvider?.();
+        if (refreshedToken && !isDemoToken(refreshedToken)) {
+          requestHeaders.set("Authorization", `Bearer ${refreshedToken}`);
+        }
+        response = await sendRequest(requestHeaders);
+      }
+    }
+
+    let payload: unknown;
+    const responseText = await response.text();
+    if (responseText) {
+      try {
+        payload = JSON.parse(responseText) as unknown;
+      } catch {
+        if (response.ok) {
+          throw new ApiError({
+            status: 502,
+            code: "INVALID_API_RESPONSE",
+            message: "The server returned an invalid response.",
+          });
+        }
+      }
+    }
 
     if (!response.ok) {
-      throw ApiError.fromPayload(
-        response.status,
-        payload as Partial<ApiErrorPayload> | undefined
-      );
+      throw ApiError.fromPayload(response.status, payload);
     }
 
     if (response.status === 204) {
       return undefined as T;
+    }
+
+    if (payload === undefined) {
+      throw new ApiError({
+        status: 502,
+        code: "EMPTY_API_RESPONSE",
+        message: "The server returned an empty response.",
+      });
     }
 
     return payload as T;

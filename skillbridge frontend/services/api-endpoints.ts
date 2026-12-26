@@ -1,7 +1,4 @@
-/**
- * Proposed REST API endpoint paths for future backend integration.
- * Confirm and adjust with the backend team before connecting live features.
- */
+/** API paths used by frontend services. Authentication paths match the backend. */
 
 export const API_ENDPOINTS = {
   auth: {
@@ -9,25 +6,23 @@ export const API_ENDPOINTS = {
     register: "/auth/register",
     logout: "/auth/logout",
     refresh: "/auth/refresh",
-    forgotPassword: "/auth/forgot-password",
-    resetPassword: "/auth/reset-password",
     me: "/auth/me",
   },
   users: {
     profile: "/users/me",
     preferences: "/users/me/preferences",
-    onboarding: "/users/me/onboarding",
   },
   resumes: {
     list: "/resumes",
     upload: "/resumes/upload",
     detail: (resumeId: string) => `/resumes/${resumeId}`,
-    parse: (resumeId: string) => `/resumes/${resumeId}/parse`,
   },
   skills: {
     list: "/skills",
     detail: (skillId: string) => `/skills/${skillId}`,
-    transferable: "/skills/transferable",
+    mine: "/skills/me",
+    mineDetail: (skillId: string) => `/skills/me/${skillId}`,
+    transferable: "/skills/me/transferable",
   },
   careers: {
     list: "/careers",

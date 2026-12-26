@@ -72,13 +72,13 @@ export function LearningRoadmapPreview() {
         </div>
 
         <div className="relative">
-          {/* Vertical connector line */}
+          {/* Vertical connector line (desktop only) */}
           <div
-            className="absolute left-1/2 top-12 bottom-12 w-px bg-border-strong lg:left-[50%]"
+            className="hidden lg:block absolute left-1/2 top-12 bottom-12 w-px bg-border-strong"
             aria-hidden="true"
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 relative z-10">
             {MILESTONES.map((milestone, index) => {
               const isLeft = index % 2 === 0;
               return (
@@ -88,13 +88,15 @@ export function LearningRoadmapPreview() {
                   custom={index * 0.1}
                   className={cn(
                     "relative space-y-4",
-                    isLeft ? "pr-[calc(50%+16px)]" : "pl-[calc(50%+16px)]"
+                    isLeft
+                      ? "lg:pr-8"
+                      : "lg:pl-8"
                   )}
                 >
                   {/* Connector dot */}
                   <div
                     className={cn(
-                      "absolute -top-3 left-1/2 -translate-x-1/2 z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-4",
+                      "hidden lg:flex absolute -top-3 left-1/2 -translate-x-1/2 z-10 h-6 w-6 shrink-0 items-center justify-center rounded-full border-4",
                       "transition-colors",
                       milestone.status === "completed"
                         ? "bg-status-success border-status-success"

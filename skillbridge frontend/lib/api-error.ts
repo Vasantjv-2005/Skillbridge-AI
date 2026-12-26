@@ -3,14 +3,14 @@ import type { ApiErrorPayload } from "@/types/api";
 export class ApiError extends Error {
   public readonly status: number;
   public readonly code: string;
-  public readonly details?: Record<string, string[] | string>;
+  public readonly details?: unknown;
   public readonly requestId?: string;
 
   constructor(params: {
     message: string;
     status: number;
     code?: string;
-    details?: Record<string, string[] | string>;
+    details?: unknown;
     requestId?: string;
   }) {
     super(params.message);
@@ -21,15 +21,22 @@ export class ApiError extends Error {
     this.requestId = params.requestId;
   }
 
-  static fromPayload(status: number, payload?: Partial<ApiErrorPayload>) {
+  static fromPayload(status: number, payload?: unknown) {
+    const envelope =
+      typeof payload === "object" && payload !== null
+        ? (payload as ApiErrorPayload)
+        : undefined;
+    const backendError = envelope?.error;
+
     return new ApiError({
       status,
-      code: payload?.code ?? `HTTP_${status}`,
+      code: backendError?.code ?? envelope?.code ?? `HTTP_${status}`,
       message:
-        payload?.message ??
+        backendError?.message ??
+        envelope?.message ??
         getDefaultErrorMessageForStatus(status),
-      details: payload?.details,
-      requestId: payload?.requestId,
+      details: backendError?.details ?? envelope?.details,
+      requestId: envelope?.request_id ?? envelope?.requestId ?? undefined,
     });
   }
 }

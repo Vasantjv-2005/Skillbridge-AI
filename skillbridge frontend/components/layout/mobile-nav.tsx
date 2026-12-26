@@ -13,6 +13,7 @@ import { ROUTES } from "@/constants/routes";
 import { useSidebar } from "@/hooks/use-sidebar";
 import { BrandLogo } from "./brand-logo";
 import { SidebarNavLink } from "./app-sidebar";
+import { SidebarLogoutButton } from "./sidebar-logout-button";
 
 /**
  * Responsive slide-over navigation drawer for tablet and mobile (< 1024px).
@@ -27,7 +28,7 @@ export function MobileNav() {
         <DialogPrimitive.Overlay className="fixed inset-0 z-[var(--z-overlay)] bg-navy-primary/50 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 lg:hidden" />
         <DialogPrimitive.Content
           aria-label="Mobile navigation menu"
-          className="fixed inset-y-0 left-0 z-[var(--z-modal)] flex w-[min(18rem,85vw)] flex-col bg-sidebar text-sidebar-foreground shadow-[var(--shadow-lg)] transition-transform duration-200 focus:outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left lg:hidden"
+          className="fixed inset-y-0 left-0 z-[var(--z-modal)] flex w-[min(18.5rem,86vw)] flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-[var(--shadow-lg)] transition-transform duration-200 focus:outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left lg:hidden"
         >
           <DialogPrimitive.Title className="sr-only">
             Navigation Menu
@@ -37,7 +38,7 @@ export function MobileNav() {
           </DialogPrimitive.Description>
 
           <div className="flex h-[var(--topbar-height)] shrink-0 items-center justify-between border-b border-sidebar-border px-4">
-            <BrandLogo tone="light" href={ROUTES.dashboard} />
+            <BrandLogo tone="light" size="sm" href={ROUTES.dashboard} />
             <DialogPrimitive.Close
               aria-label="Close navigation menu"
               className="rounded-md p-1.5 text-sidebar-muted transition-colors hover:bg-sidebar-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary"
@@ -49,10 +50,10 @@ export function MobileNav() {
           <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
             {SIDEBAR_NAV_SECTIONS.map((section) => (
               <div key={section.id} className="space-y-1">
-                <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-sidebar-muted">
+                <p className="px-3 pb-1 text-[10.5px] font-semibold uppercase tracking-wider text-sidebar-muted">
                   {section.label}
                 </p>
-                <ul className="space-y-1">
+                <ul className="space-y-0.5">
                   {section.items.map((item) => {
                     const isActive =
                       pathname === item.href ||
@@ -89,6 +90,7 @@ export function MobileNav() {
                 />
               );
             })}
+            <SidebarLogoutButton onBeforeRedirect={closeMobile} />
           </div>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>

@@ -19,9 +19,12 @@ export const APP_ROUTES = {
   resume: "/resume",
   skills: "/skills",
   careers: "/careers",
+  savedCareers: "/saved-careers",
   skillGap: "/skill-gap",
   careerPathways: "/career-pathways",
+  careerSimulator: "/career-simulator",
   simulator: "/simulator",
+  learningRoadmap: "/learning-roadmap",
   roadmap: "/roadmap",
   settings: "/settings",
 } as const;

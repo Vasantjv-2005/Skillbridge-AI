@@ -1,4 +1,5 @@
 import type { EntityId, ISODateString, ProficiencyLevel } from "./common";
+import type { CareerPath } from "./pathway";
 
 export interface CareerSalaryRange {
   currency: string;
@@ -29,6 +30,8 @@ export interface Career {
   requiredSkills: CareerSkillRequirement[];
   relatedCareerIds: EntityId[];
 }
+
+export type { CareerPath };
 
 export interface CareerRecommendation {
   id: EntityId;

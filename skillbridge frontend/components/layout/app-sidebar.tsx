@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/tooltip";
 import type { NavItem } from "@/types/navigation";
 import { BrandLogo } from "./brand-logo";
+import { SidebarLogoutButton } from "./sidebar-logout-button";
 
 interface SidebarNavLinkProps {
   item: NavItem;
@@ -44,7 +45,7 @@ export function SidebarNavLink({
       onClick={onNavigate}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "group relative flex min-h-[40px] items-center gap-3 rounded-md px-3 py-2 text-[0.875rem] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary",
+        "group relative flex min-h-[38px] items-center gap-3 rounded-lg px-3 py-2 text-[0.875rem] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-primary",
         collapsed && "justify-center px-2",
         isActive
           ? "text-white"
@@ -55,7 +56,7 @@ export function SidebarNavLink({
         <motion.span
           layoutId={`sidebar-active-bg-${layoutScope}`}
           transition={MOTION_TRANSITIONS.base}
-          className="absolute inset-0 rounded-md bg-blue-primary shadow-[var(--shadow-xs)]"
+          className="absolute inset-0 rounded-lg bg-blue-primary shadow-[var(--shadow-xs)]"
           aria-hidden="true"
         />
       ) : null}
@@ -72,7 +73,14 @@ export function SidebarNavLink({
         <span className="relative z-10 truncate">{item.title}</span>
       ) : null}
       {!collapsed && item.badge ? (
-        <span className="relative z-10 ml-auto rounded-full bg-sidebar-accent px-2 py-0.5 text-[10px] font-semibold text-blue-light">
+        <span
+          className={cn(
+            "relative z-10 ml-auto rounded-full px-2 py-0.5 text-[10px] font-semibold",
+            isActive
+              ? "bg-white/20 text-white"
+              : "bg-sidebar-accent text-blue-light"
+          )}
+        >
           {item.badge}
         </span>
       ) : null}
@@ -90,8 +98,8 @@ export function SidebarNavLink({
 }
 
 /**
- * Persistent desktop sidebar shell. Hidden below `lg` (1024px) where
- * `MobileNav` takes over.
+ * Persistent dark navy desktop sidebar shell with SkillBridge blue active states.
+ * Hidden below `lg` (1024px) where `MobileNav` takes over.
  */
 export function AppSidebar() {
   const pathname = usePathname();
@@ -116,17 +124,18 @@ export function AppSidebar() {
       >
         <BrandLogo
           tone="light"
+          size="sm"
           collapsed={isCollapsed}
           href={ROUTES.dashboard}
         />
       </div>
 
       {/* Navigation sections */}
-      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
+      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
         {SIDEBAR_NAV_SECTIONS.map((section) => (
           <div key={section.id} className="space-y-1">
             {!isCollapsed ? (
-              <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-sidebar-muted">
+              <p className="px-3 pb-1 text-[10.5px] font-semibold uppercase tracking-wider text-sidebar-muted">
                 {section.label}
               </p>
             ) : (
@@ -135,7 +144,7 @@ export function AppSidebar() {
                 aria-hidden="true"
               />
             )}
-            <ul className="space-y-1">
+            <ul className="space-y-0.5">
               {section.items.map((item) => {
                 const isActive =
                   pathname === item.href ||
@@ -156,7 +165,7 @@ export function AppSidebar() {
         ))}
       </nav>
 
-      {/* Footer items + collapse toggle */}
+      {/* Footer items + logout + collapse toggle */}
       <div className="shrink-0 space-y-1 border-t border-sidebar-border p-3">
         {SIDEBAR_FOOTER_ITEMS.map((item) => {
           const isActive =
@@ -172,6 +181,8 @@ export function AppSidebar() {
           );
         })}
 
+        <SidebarLogoutButton collapsed={isCollapsed} />
+
         {isCollapsed ? (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -180,7 +191,7 @@ export function AppSidebar() {
                 onClick={toggleCollapse}
                 aria-label="Expand sidebar"
                 aria-expanded={false}
-                className="flex min-h-[40px] w-full items-center justify-center rounded-md px-2 py-2 text-sm font-medium text-sidebar-muted transition-colors hover:bg-sidebar-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary cursor-pointer"
+                className="flex min-h-[38px] w-full items-center justify-center rounded-lg px-2 py-2 text-sm font-medium text-sidebar-muted transition-colors hover:bg-sidebar-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary cursor-pointer"
               >
                 <PanelLeftOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
@@ -193,7 +204,7 @@ export function AppSidebar() {
             onClick={toggleCollapse}
             aria-label="Collapse sidebar"
             aria-expanded={true}
-            className="flex min-h-[40px] w-full items-center gap-3 rounded-md px-3 py-2 text-[0.875rem] font-medium text-sidebar-muted transition-colors hover:bg-sidebar-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary cursor-pointer"
+            className="flex min-h-[38px] w-full items-center gap-3 rounded-lg px-3 py-2 text-[0.875rem] font-medium text-sidebar-muted transition-colors hover:bg-sidebar-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary cursor-pointer"
           >
             <PanelLeftClose className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Collapse</span>

@@ -24,6 +24,15 @@ export interface TransitionRoute {
   estimatedTransitionMonths: number;
 }
 
+export interface CareerPathSummary {
+  estimatedComplexity: " straightforward" | " moderate" | " significant";
+  totalSteps: number;
+  intermediateRoles: number;
+  currentMatchingSkills: number;
+  missingSkillsCount: number;
+  totalTransitionMonths: number;
+}
+
 export interface CareerPath {
   id: EntityId;
   userId: EntityId;
@@ -31,4 +40,5 @@ export interface CareerPath {
   targetCareerId?: EntityId;
   nodes: CareerPathNode[];
   routes: TransitionRoute[];
+  summary: CareerPathSummary;
 }

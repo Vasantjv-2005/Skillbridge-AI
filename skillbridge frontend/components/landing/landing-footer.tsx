@@ -5,11 +5,11 @@ import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
 
 const PRODUCT_LINKS = [
-  { label: "Career Discovery", href: "/careers" },
-  { label: "Skill Gap Analysis", href: "/skill-gap" },
-  { label: "Career Pathways", href: "/career-pathways" },
-  { label: "Career Simulator", href: "/simulator" },
-  { label: "Learning Roadmap", href: "/roadmap" },
+  { label: "Career Discovery", href: ROUTES.careers },
+  { label: "Skill Gap Analysis", href: ROUTES.skillGap },
+  { label: "Career Pathways", href: ROUTES.careerPathways },
+  { label: "Career Simulator", href: ROUTES.careerSimulator },
+  { label: "Learning Roadmap", href: ROUTES.learningRoadmap },
 ];
 
 const ACCOUNT_LINKS = [

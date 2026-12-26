@@ -5,35 +5,37 @@ import { ROUTES } from "@/constants/routes";
 interface BrandLogoProps {
   collapsed?: boolean;
   tone?: "dark" | "light";
+  size?: "sm" | "md";
   href?: string;
   className?: string;
 }
 
 /**
  * SkillBridge AI geometric brand mark and wordmark.
- * tone="light" is intended for dark navy surfaces (e.g., sidebar).
- * tone="dark" is intended for white/neutral surfaces (e.g., auth/public header).
  */
 export function BrandLogo({
   collapsed = false,
   tone = "dark",
+  size = "md",
   href = ROUTES.home,
   className,
 }: BrandLogoProps) {
   const isLight = tone === "light";
+  const isCompact = size === "sm";
 
   return (
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "inline-flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className
       )}
       aria-label="SkillBridge AI home"
     >
       <span
         className={cn(
-          "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl",
+          "flex shrink-0 items-center justify-center rounded-xl shadow-[var(--shadow-xs)]",
+          isCompact ? "h-9 w-9" : "h-11 w-11",
           isLight
             ? "bg-blue-primary text-white"
             : "bg-navy-primary text-white"
@@ -41,8 +43,8 @@ export function BrandLogo({
         aria-hidden="true"
       >
         <svg
-          width="20"
-          height="20"
+          width={isCompact ? "18" : "20"}
+          height={isCompact ? "18" : "20"}
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -67,7 +69,8 @@ export function BrandLogo({
         <span className="flex flex-col leading-tight">
           <span
             className={cn(
-              "text-lg font-bold leading-tight tracking-tight",
+              "font-bold leading-tight tracking-tight",
+              isCompact ? "text-base" : "text-lg",
               isLight ? "text-white" : "text-navy-primary"
             )}
           >
@@ -83,7 +86,7 @@ export function BrandLogo({
           </span>
           <span
             className={cn(
-              "mt-0.5 text-xs font-medium leading-tight tracking-wide",
+              "text-[11px] font-medium leading-tight tracking-wide",
               isLight ? "text-sidebar-muted" : "text-text-muted"
             )}
           >

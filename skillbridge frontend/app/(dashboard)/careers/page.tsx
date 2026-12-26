@@ -1,25 +1,13 @@
 import type { Metadata } from "next";
-import { Compass } from "lucide-react";
 
-import { ModulePlaceholder } from "@/components/shared/module-placeholder";
-import { APP_ROUTES } from "@/constants/routes";
+import { CareersClient } from "@/components/careers/CareersClient";
 
 export const metadata: Metadata = {
   title: "Career Discovery",
+  description:
+    "Explore career opportunities, compare role requirements, save targets, and launch skill gap or transition simulations.",
 };
 
 export default function CareersPage() {
-  return (
-    <ModulePlaceholder
-      title="Career Discovery"
-      description="Explore career recommendations ranked by transferable skill overlap and minimum additional skills."
-      routePath={APP_ROUTES.careers}
-      featureDirectory="features/careers"
-      icon={Compass}
-      breadcrumbs={[
-        { label: "Dashboard", href: APP_ROUTES.dashboard },
-        { label: "Career Discovery" },
-      ]}
-    />
-  );
+  return <CareersClient />;
 }

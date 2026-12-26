@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import {
   FileText,
   Compass,
@@ -63,7 +64,7 @@ const FEATURES: FeatureItem[] = [
     title: "Career Transition Simulator",
     description:
       "Compare different career transition possibilities and hypothetical skill improvements.",
-    href: "/simulator",
+    href: "/career-simulator",
   },
   {
     icon: Calculator,
@@ -77,7 +78,7 @@ const FEATURES: FeatureItem[] = [
     title: "Personalized Learning Roadmap",
     description:
       "Organize learning into structured milestones and track progress.",
-    href: "/roadmap",
+    href: "/learning-roadmap",
   },
 ];
 
@@ -122,7 +123,7 @@ export function FeaturesSection() {
                 {feature.description}
               </p>
               {feature.href ? (
-                <a
+                <Link
                   href={feature.href}
                   className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-navy-primary hover:text-blue-primary transition-colors"
                 >
@@ -142,7 +143,7 @@ export function FeaturesSection() {
                       />
                     </svg>
                   </span>
-                </a>
+                </Link>
               ) : null}
             </motion.div>
           ))}

@@ -21,6 +21,18 @@ export type ExperienceStage =
 
 export type AsyncStatus = "idle" | "loading" | "success" | "error";
 
+export type DemoSkill = {
+  name: string;
+  category: "technical" | "analytical" | "soft" | "soft skills" | "frontend development" | "backend development" | "databases" | "cloud & devops" | "data & analytics" | "programming languages" | "tools" | "tool";
+  proficiency: "beginner" | "intermediate" | "advanced" | "expert";
+};
+
+export type DemoCareerSkillRequirement = {
+  skillName: string;
+  requiredLevel: ProficiencyLevel;
+  importance: "core" | "recommended" | "optional";
+};
+
 export interface AsyncState<T> {
   data: T | null;
   status: AsyncStatus;

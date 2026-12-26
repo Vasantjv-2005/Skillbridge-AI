@@ -27,7 +27,7 @@ export function AppShell({ children }: AppShellProps) {
         Skip to main content
       </a>
 
-      <div className="flex min-h-screen w-full bg-background">
+      <div className="flex min-h-screen w-full bg-blue-soft">
         <AppSidebar />
         <MobileNav />
         <div className="flex min-w-0 flex-1 flex-col">

@@ -27,8 +27,8 @@ export function OnboardingComplete({ onContinueToDashboard }: OnboardingComplete
             You&apos;re all set!
           </CardTitle>
           <CardDescription className="text-text-secondary">
-            Your onboarding is complete. We&apos;ve saved your preferences and
-            will use them to personalize your career recommendations.
+            Your onboarding steps are complete. Your responses are only kept
+            during this session and are not saved to your account yet.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -81,7 +81,7 @@ export function OnboardingComplete({ onContinueToDashboard }: OnboardingComplete
             </Button>
           </div>
           <p className="mt-4 text-xs text-text-muted">
-            Demo mode — onboarding data is not persisted to a backend.
+            Onboarding data is not currently persisted.
           </p>
         </CardFooter>
       </Card>

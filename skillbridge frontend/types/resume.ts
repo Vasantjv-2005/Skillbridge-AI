@@ -1,46 +1,53 @@
 import type { EntityId, ISODateString } from "./common";
 import type { ExtractedSkill } from "./skill";
 
-export type ResumeParseStatus =
-  | "uploaded"
-  | "processing"
-  | "parsed"
+export type ResumeProcessingStatus =
+  | "pending"
+  | "in_progress"
+  | "completed"
   | "failed";
 
+export type ResumeParseStatus = ResumeProcessingStatus;
+
 export interface ResumeExperienceItem {
-  company: string;
-  title: string;
-  startDate: string;
-  endDate?: string | null;
-  summary?: string;
-  highlights: string[];
+  title: string | null;
+  company: string | null;
+  duration: string | null;
+  raw_line: string;
 }
 
 export interface ResumeEducationItem {
-  institution: string;
-  degree: string;
-  fieldOfStudy?: string;
-  graduationYear?: string;
+  degree: string | null;
+  field_of_study: string | null;
+  institution: string | null;
+  year: string | null;
+  raw_line: string;
 }
 
-export interface ParsedResumeContent {
-  summary?: string;
-  experience: ResumeExperienceItem[];
+export interface ResumeSummary {
+  resume_id: EntityId;
+  filename: string;
+  extension: string;
+  content_type: string | null;
+  file_size_bytes: number;
+  sha256: string;
+  status: ResumeProcessingStatus;
+  page_count: number | null;
+  character_count: number;
+  extracted_skill_count: number;
+  persisted_skill_count: number;
+  education_count: number;
+  experience_count: number;
+  error_message: string | null;
+  uploaded_at: ISODateString | null;
+  processed_at: ISODateString | null;
+}
+
+export interface Resume extends ResumeSummary {
+  extracted_skills: ExtractedSkill[];
   education: ResumeEducationItem[];
-  certifications: string[];
-  extractedSkills: ExtractedSkill[];
+  experience: ResumeExperienceItem[];
+  warnings: string[];
 }
 
-export interface Resume {
-  id: EntityId;
-  userId: EntityId;
-  fileName: string;
-  fileType: "pdf" | "docx" | "txt";
-  fileSizeBytes: number;
-  storageUrl?: string;
-  parseStatus: ResumeParseStatus;
-  parseError?: string | null;
-  parsedContent?: ParsedResumeContent | null;
-  uploadedAt: ISODateString;
-  updatedAt: ISODateString;
-}
+export type ResumeDetail = Resume;

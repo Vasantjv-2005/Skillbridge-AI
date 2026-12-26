@@ -1,12 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertCircle, ArrowRight, CheckCircle2 } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -23,17 +23,16 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { ROUTES } from "@/constants/routes";
-import { cn } from "@/lib/utils";
 import { registerSchema } from "@/features/auth/schemas/auth.schema";
-import { simulateRegister } from "@/lib/auth";
+import { useAuth } from "@/components/auth/auth-provider";
+import { ApiError } from "@/lib/api-error";
+import { applyApiFieldErrors } from "@/lib/auth-form-errors";
 
 type RegisterFormData = z.infer<typeof registerSchema>;
 
 export function RegisterForm() {
   const router = useRouter();
-  const [status, setStatus] = React.useState<
-    "idle" | "loading" | "success" | "error"
-  >("idle");
+  const { register } = useAuth();
   const [serverError, setServerError] = React.useState<string | null>(null);
 
   const form = useForm<RegisterFormData>({
@@ -46,67 +45,36 @@ export function RegisterForm() {
       acceptTerms: false,
     },
   });
-
-  const handleSubmit = async () => {
+  const handleSubmit = async (data: RegisterFormData) => {
     setServerError(null);
-    setStatus("loading");
-    const result = await simulateRegister();
-    if (result.ok) {
-      setStatus("success");
-    } else {
-      setStatus("error");
-      setServerError("Registration failed. Please try again.");
+    try {
+      await register(data);
+      router.replace(`${ROUTES.login}?registered=true`);
+    } catch (error) {
+      if (
+        error instanceof ApiError &&
+        applyApiFieldErrors<RegisterFormData>(
+          error,
+          {
+            full_name: "fullName",
+            fullName: "fullName",
+            email: "email",
+            password: "password",
+            confirm_password: "confirmPassword",
+            confirmPassword: "confirmPassword",
+          },
+          form.setError
+        )
+      ) {
+        return;
+      }
+      setServerError(
+        error instanceof Error
+          ? error.message
+          : "Registration failed. Please try again."
+      );
     }
   };
-
-  const resetDemo = React.useCallback(() => {
-    setStatus("idle");
-    setServerError(null);
-    form.reset();
-  }, [form]);
-
-  // Demo success state — replaces the form so feedback is unmistakable.
-  if (status === "success") {
-    return (
-      <Card className="w-full">
-        <CardHeader className="space-y-4">
-          <div className="flex items-center justify-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-success-soft text-success shadow-[var(--shadow-xs)]">
-              <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
-            </div>
-          </div>
-          <CardTitle className="text-[1.5rem] font-semibold tracking-tight text-text-primary">
-            Account created (demo mode)
-          </CardTitle>
-          <CardDescription className="text-text-secondary">
-            No real account was created — this frontend is not connected to a
-            backend. Your details were not stored or transmitted anywhere.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="pb-6">
-          <p className="text-sm text-text-secondary">
-            In a production flow, registration would continue to onboarding so
-            we can personalize your career recommendations.
-          </p>
-        </CardContent>
-        <CardFooter className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Button
-            asChild
-            size="lg"
-            className="w-full sm:w-auto"
-            onClick={() => router.push(ROUTES.onboarding)}
-          >
-            <Link href={ROUTES.onboarding}>
-              Continue to onboarding <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-            </Link>
-          </Button>
-          <Button variant="outline" size="lg" className="w-full sm:w-auto" onClick={resetDemo}>
-            Try again
-          </Button>
-        </CardFooter>
-      </Card>
-    );
-  }
 
   return (
     <Card className="w-full">
@@ -117,19 +85,14 @@ export function RegisterForm() {
           </div>
           <div>
             <CardTitle>Create your account</CardTitle>
-            <CardDescription>
-              Join SkillBridge AI to discover careers that match your skills
-              and build your transition path.
-            </CardDescription>
+            <CardDescription>Join SkillBridge AI to discover careers that match your skills and build your transition path.</CardDescription>
           </div>
         </CardHeader>
         <CardContent className="space-y-5">
           {serverError ? (
             <div
               role="alert"
-              className={cn(
-                "flex items-center gap-3 rounded-md border border-status-error-border bg-status-error-soft p-4 text-status-error"
-              )}
+              className="flex items-center gap-3 rounded-md border border-status-error-border bg-status-error-soft p-4 text-status-error"
             >
               <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
               <div>
@@ -145,7 +108,11 @@ export function RegisterForm() {
             error={form.formState.errors.fullName?.message}
             required
           >
-            <Input {...form.register("fullName")} placeholder="Alex Rivera" autoComplete="name" />
+            <Input
+              {...form.register("fullName")}
+              placeholder="Alex Rivera"
+              autoComplete="name"
+            />
           </FormField>
           <FormField
             id="email"
@@ -153,16 +120,23 @@ export function RegisterForm() {
             error={form.formState.errors.email?.message}
             required
           >
-            <Input {...form.register("email")} placeholder="name@example.com" autoComplete="email" />
+            <Input
+              {...form.register("email")}
+              placeholder="name@example.com"
+              autoComplete="email"
+            />
           </FormField>
           <FormField
             id="password"
             label="Password"
-            description="At least 8 characters, with uppercase, lowercase and a number."
+            description="At least 12 characters with uppercase, lowercase, a number and a special character (maximum 72 UTF-8 bytes)."
             error={form.formState.errors.password?.message}
             required
           >
-            <PasswordInput {...form.register("password")} autoComplete="new-password" />
+            <PasswordInput
+              {...form.register("password")}
+              autoComplete="new-password"
+            />
           </FormField>
           <FormField
             id="confirmPassword"
@@ -170,27 +144,33 @@ export function RegisterForm() {
             error={form.formState.errors.confirmPassword?.message}
             required
           >
-            <PasswordInput {...form.register("confirmPassword")} autoComplete="new-password" />
-          </FormField>
-          <div className="flex items-center gap-2">
-            <Checkbox
-              checked={form.getValues("acceptTerms") === true}
-              onCheckedChange={(value) => {
-                form.setValue("acceptTerms", value === true);
-                form.trigger("acceptTerms");
-              }}
-              aria-label="I accept the terms and conditions"
+            <PasswordInput
+              {...form.register("confirmPassword")}
+              autoComplete="new-password"
             />
-            <span className="text-sm text-text-secondary">
-              I accept the{" "}
-              <Link
-                href="/terms"
-                className="text-blue-primary hover:underline underline-offset-4"
-              >
-                terms and conditions
-              </Link>
-            </span>
-          </div>
+          </FormField>
+          <Controller
+            name="acceptTerms"
+            control={form.control}
+            render={({ field }) => (
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  checked={field.value === true}
+                  onCheckedChange={field.onChange}
+                  aria-label="I accept the terms and conditions"
+                />
+                <span className="text-sm text-text-secondary">
+                  I accept the{" "}
+                  <Link
+                    href="/terms"
+                    className="text-blue-primary underline-offset-4 hover:underline"
+                  >
+                    terms and conditions
+                  </Link>
+                </span>
+              </div>
+            )}
+          />
           {form.formState.errors.acceptTerms ? (
             <p className="flex items-center gap-1.5 text-xs font-medium text-status-error">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -201,15 +181,11 @@ export function RegisterForm() {
             type="submit"
             size="lg"
             className="w-full"
-            loading={status === "loading"}
+            loading={form.formState.isSubmitting}
             disabled={form.formState.isSubmitting}
           >
             Create account
           </Button>
-          <p className="text-xs text-text-muted">
-            Demo mode — no real authentication backend is connected. Nothing is
-            stored or transmitted.
-          </p>
         </CardContent>
         <CardFooter>
           <p className="text-sm text-text-secondary">

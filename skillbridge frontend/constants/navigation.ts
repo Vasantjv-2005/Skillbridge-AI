@@ -1,14 +1,15 @@
 import {
-  LayoutDashboard,
-  User,
-  FileText,
-  Sparkles,
+  Bookmark,
   Compass,
+  FileText,
   GitCompareArrows,
-  Network,
-  SlidersHorizontal,
+  LayoutDashboard,
   Map,
+  Network,
   Settings,
+  SlidersHorizontal,
+  Sparkles,
+  User,
 } from "lucide-react";
 
 import type { NavSection } from "@/types/navigation";
@@ -16,8 +17,7 @@ import { APP_ROUTES } from "@/constants/routes";
 
 /**
  * Centrally configured sidebar navigation for SkillBridge AI.
- * Add, reorder, or gate items here — sidebar, mobile drawer, and breadcrumbs
- * all consume this single source of truth.
+ * Sidebar, mobile drawer, and topbar breadcrumbs consume this single source of truth.
  */
 export const SIDEBAR_NAV_SECTIONS: NavSection[] = [
   {
@@ -31,53 +31,39 @@ export const SIDEBAR_NAV_SECTIONS: NavSection[] = [
         icon: LayoutDashboard,
         description: "Career intelligence summary and next actions.",
       },
+    ],
+  },
+  {
+    id: "career-discovery",
+    label: "Career Discovery",
+    items: [
       {
-        id: "profile",
-        title: "My Profile",
-        href: APP_ROUTES.profile,
-        icon: User,
-        description: "Account details, goals, and career preferences.",
+        id: "careers",
+        title: "Explore Careers",
+        href: APP_ROUTES.careers,
+        icon: Compass,
+        description: "Browse and compare career opportunities.",
+      },
+      {
+        id: "saved-careers",
+        title: "Saved Careers",
+        href: APP_ROUTES.savedCareers,
+        icon: Bookmark,
+        description: "Review your bookmarked target careers.",
       },
     ],
   },
   {
-    id: "discovery",
-    label: "Skill Intelligence",
+    id: "career-planning",
+    label: "Career Planning",
     items: [
-      {
-        id: "resume",
-        title: "Resume",
-        href: APP_ROUTES.resume,
-        icon: FileText,
-        description: "Resume parsing and automated skill extraction.",
-      },
-      {
-        id: "skills",
-        title: "My Skills",
-        href: APP_ROUTES.skills,
-        icon: Sparkles,
-        description: "Extracted and self-reported skill inventory.",
-      },
-      {
-        id: "careers",
-        title: "Career Discovery",
-        href: APP_ROUTES.careers,
-        icon: Compass,
-        description: "AI-ranked career recommendations based on your skills.",
-      },
       {
         id: "skill-gap",
         title: "Skill Gap Analysis",
         href: APP_ROUTES.skillGap,
         icon: GitCompareArrows,
-        description: "Minimum additional skill calculation and gap breakdown.",
+        description: "Compare current skills against target career requirements.",
       },
-    ],
-  },
-  {
-    id: "planning",
-    label: "Transition Planning",
-    items: [
       {
         id: "career-pathways",
         title: "Career Pathways",
@@ -88,16 +74,49 @@ export const SIDEBAR_NAV_SECTIONS: NavSection[] = [
       {
         id: "simulator",
         title: "Career Simulator",
-        href: APP_ROUTES.simulator,
+        href: APP_ROUTES.careerSimulator,
         icon: SlidersHorizontal,
-        description: "Simulate role transitions under different skill scenarios.",
+        description: "Simulate role transitions, timelines, and budgets.",
       },
+    ],
+  },
+  {
+    id: "learning",
+    label: "Learning",
+    items: [
       {
         id: "roadmap",
         title: "Learning Roadmap",
-        href: APP_ROUTES.roadmap,
+        href: APP_ROUTES.learningRoadmap,
         icon: Map,
-        description: "Personalized milestone plan to close target skill gaps.",
+        description: "Minimum additional skills and phased learning plan.",
+      },
+    ],
+  },
+  {
+    id: "my-workspace",
+    label: "My Workspace",
+    items: [
+      {
+        id: "profile",
+        title: "My Profile",
+        href: APP_ROUTES.profile,
+        icon: User,
+        description: "Account details, goals, and career preferences.",
+      },
+      {
+        id: "resume",
+        title: "Resume",
+        href: APP_ROUTES.resume,
+        icon: FileText,
+        description: "Resume upload and skill extraction status.",
+      },
+      {
+        id: "skills",
+        title: "My Skills",
+        href: APP_ROUTES.skills,
+        icon: Sparkles,
+        description: "Extracted and self-reported skill inventory.",
       },
     ],
   },
@@ -109,7 +128,7 @@ export const SIDEBAR_FOOTER_ITEMS = [
     title: "Settings",
     href: APP_ROUTES.settings,
     icon: Settings,
-    description: "Application preferences, notifications, and privacy.",
+    description: "Application preferences and display controls.",
   },
 ];
 

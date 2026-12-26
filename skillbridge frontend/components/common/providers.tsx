@@ -3,6 +3,7 @@
 import * as React from "react";
 import { MotionConfig } from "framer-motion";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { AuthProvider } from "@/components/auth/auth-provider";
 
 /**
  * Centralized root client providers.
@@ -11,7 +12,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-      <TooltipProvider delayDuration={180}>{children}</TooltipProvider>
+      <AuthProvider>
+        <TooltipProvider delayDuration={180}>{children}</TooltipProvider>
+      </AuthProvider>
     </MotionConfig>
   );
 }

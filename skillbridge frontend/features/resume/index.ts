@@ -4,9 +4,12 @@
  */
 export type {
   Resume,
+  ResumeDetail,
+  ResumeSummary,
+  ResumeProcessingStatus,
   ResumeParseStatus,
-  ParsedResumeContent,
   ResumeExperienceItem,
   ResumeEducationItem,
 } from "@/types/resume";
+export type { ExtractedSkill } from "@/types/skill";
 export { resumeService } from "@/services/resume.service";

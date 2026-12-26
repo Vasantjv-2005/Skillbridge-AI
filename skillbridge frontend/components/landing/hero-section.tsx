@@ -29,19 +29,20 @@ export function HeroSection() {
             <div className="space-y-6">
               <motion.div
                 {...FADE_IN_UP}
-                className="inline-flex items-center gap-2 rounded-full border border-blue-light bg-blue-soft px-3 py-1 text-xs font-medium text-navy-primary"
+                className="inline-flex items-center gap-2 rounded-full border border-blue-light bg-blue-soft px-3.5 py-1 text-xs font-semibold text-navy-primary shadow-[var(--shadow-xs)]"
               >
-                <span className="relative flex h-1.5 w-1.5 rounded-full bg-teal-accent animate-pulse" aria-hidden="true" />
-                Intelligent Career Discovery Platform
+                <span className="relative flex h-2 w-2 rounded-full bg-blue-primary animate-pulse" aria-hidden="true" />
+                Intelligent Skill-to-Career Discovery Platform
               </motion.div>
 
               <motion.h1
                 {...FADE_IN_UP}
-                className="text-[2rem] font-semibold leading-[1.2] tracking-tight text-text-primary sm:text-[3rem] lg:text-[3.5rem]"
+                className="text-[2.125rem] font-bold leading-[1.15] tracking-tight text-navy-primary sm:text-[3rem] lg:text-[3.5rem]"
               >
-                Your Skills Have More
+                Your Skills Have More{" "}
+                <span className="text-blue-primary">Potential</span>
                 <br />
-                Potential Than You Think.
+                Than You Think.
               </motion.h1>
 
               <motion.p

@@ -1,36 +1,40 @@
 import { apiClient } from "@/lib/api-client";
-import type { ApiResponse } from "@/types/api";
-import type { PaginationParams, PaginatedResponse } from "@/types/common";
-import type { Skill } from "@/types/skill";
+import type { ApiResponse, PaginatedApiResponse } from "@/types/api";
+import type { Skill, SkillProficiency } from "@/types/skill";
 import { API_ENDPOINTS } from "./api-endpoints";
 
 export const skillsService = {
-  list(params?: PaginationParams) {
-    return apiClient.get<ApiResponse<PaginatedResponse<Skill>>>(
-      API_ENDPOINTS.skills.list,
-      { params: params ? { ...params } : undefined }
+  listMine(params: { page: number; page_size: number }) {
+    return apiClient.get<PaginatedApiResponse<Skill>>(
+      API_ENDPOINTS.skills.mine,
+      { params }
     );
   },
-  getById(skillId: string) {
-    return apiClient.get<ApiResponse<Skill>>(
-      API_ENDPOINTS.skills.detail(skillId)
-    );
-  },
-  add(payload: Pick<Skill, "name" | "category" | "proficiency" | "yearsUsed">) {
+  addMine(payload: {
+    skill_name: string;
+    proficiency: SkillProficiency;
+    years_of_experience: number;
+    source: "manual";
+  }) {
     return apiClient.post<ApiResponse<Skill>>(
-      API_ENDPOINTS.skills.list,
+      API_ENDPOINTS.skills.mine,
       payload
     );
   },
-  update(skillId: string, payload: Partial<Pick<Skill, "proficiency" | "yearsUsed">>) {
+  updateMine(
+    skillId: string,
+    payload: Partial<
+      Pick<Skill, "proficiency" | "years_of_experience">
+    >
+  ) {
     return apiClient.patch<ApiResponse<Skill>>(
-      API_ENDPOINTS.skills.detail(skillId),
+      API_ENDPOINTS.skills.mineDetail(skillId),
       payload
     );
   },
-  remove(skillId: string) {
-    return apiClient.delete<ApiResponse<null>>(
-      API_ENDPOINTS.skills.detail(skillId)
+  removeMine(skillId: string) {
+    return apiClient.delete<ApiResponse<{ message: string }>>(
+      API_ENDPOINTS.skills.mineDetail(skillId)
     );
   },
 };

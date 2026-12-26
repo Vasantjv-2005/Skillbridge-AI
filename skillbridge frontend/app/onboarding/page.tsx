@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 
 import { OnboardingPageClient } from "./client";
+import { AuthGuard } from "@/components/auth/auth-guard";
 
 export const metadata: Metadata = {
   title: "Onboarding",
 };
 
 export default function OnboardingPage() {
-  return <OnboardingPageClient />;
+  return (
+    <AuthGuard>
+      <OnboardingPageClient />
+    </AuthGuard>
+  );
 }
